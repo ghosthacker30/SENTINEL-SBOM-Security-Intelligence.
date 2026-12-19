@@ -1,10 +1,29 @@
-cat > .gitignore <<'EOF'
+# Python
 venv/
+.venv/
 __pycache__/
 *.py[cod]
-.env
 .pytest_cache/
+.mypy_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
 .streamlit/secrets.toml
-EOF
-requirements-lock.txt
+
+# Local databases and generated data
 data/database/*.db
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+frontend/coverage/
+frontend/*.tsbuildinfo
+
+# System files
+.DS_Store
+Thumbs.db
+*.pem
